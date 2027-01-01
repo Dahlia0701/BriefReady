@@ -1,0 +1,28 @@
+[
+  {
+    "text": "Need a modern website for my bakery. Menu page and a contact form. Launch before 15 March. Keep it simple, maybe add a blog. We don't need login.",
+    "expected": [
+      {"words": ["website"], "status": "confirmed"},
+      {"words": ["menu"], "status": "confirmed"},
+      {"words": ["contact form"], "status": "confirmed"},
+      {"words": ["15 march", "deadline"], "status": "confirmed"},
+      {"words": ["login"], "status": "confirmed", "wanted": false},
+      {"words": ["blog"], "status": "unclear"},
+      {"words": ["modern"], "status": "unclear"},
+      {"words": ["simple"], "status": "unclear"},
+      {"words": ["content"], "status": "missing"},
+      {"words": ["definition of done", "done"], "status": "missing"}
+    ]
+  },
+  {
+    "text": "31/12/2026, 10:31 am - Client: I need a website for my gym\n31/12/2026, 10:32 am - Me: Should I add online payments?\n31/12/2026, 10:33 am - Client: Yes please\n31/12/2026, 10:34 am - Me: I can also add a blog",
+    "client": "Client",
+    "expected": [
+      {"words": ["website"], "status": "confirmed"},
+      {"words": ["payments"], "status": "confirmed"},
+      {"words": ["blog"], "status": "unclear"},
+      {"words": ["pages"], "status": "missing"},
+      {"words": ["deadline"], "status": "missing"}
+    ]
+  }
+]

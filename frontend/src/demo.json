@@ -1,0 +1,257 @@
+[
+ {
+  "text": "Need a modern website for my bakery. Menu page and a contact form, maybe a blog. We don't need login.",
+  "points": [
+   {
+    "id": "i6",
+    "label": "modern",
+    "status": "unclear",
+    "excluded": false,
+    "start": 7,
+    "end": 13
+   },
+   {
+    "id": "i3",
+    "label": "Website",
+    "status": "confirmed",
+    "excluded": false,
+    "start": 14,
+    "end": 21
+   },
+   {
+    "id": "i2",
+    "label": "Menu page",
+    "status": "confirmed",
+    "excluded": false,
+    "start": 37,
+    "end": 46
+   },
+   {
+    "id": "i1",
+    "label": "Contact form",
+    "status": "confirmed",
+    "excluded": false,
+    "start": 53,
+    "end": 65
+   },
+   {
+    "id": "i5",
+    "label": "Blog",
+    "status": "unclear",
+    "excluded": false,
+    "start": 67,
+    "end": 79
+   },
+   {
+    "id": "i4",
+    "label": "Login",
+    "status": "confirmed",
+    "excluded": true,
+    "start": 81,
+    "end": 100
+   },
+   {
+    "id": "i7",
+    "label": "Full page list",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i8",
+    "label": "Content owner",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i9",
+    "label": "Domain and hosting",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i10",
+    "label": "Deadline",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i11",
+    "label": "Definition of done",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i12",
+    "label": "Budget",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   }
+  ]
+ },
+ {
+  "text": "Bhai ek website chahiye jaldi, online payment ke saath. Blog nahi chahiye. Budget 20k.",
+  "points": [
+   {
+    "id": "i3",
+    "label": "Website",
+    "status": "confirmed",
+    "excluded": false,
+    "start": 8,
+    "end": 15
+   },
+   {
+    "id": "i5",
+    "label": "jaldi",
+    "status": "unclear",
+    "excluded": false,
+    "start": 24,
+    "end": 29
+   },
+   {
+    "id": "i2",
+    "label": "Online payments",
+    "status": "confirmed",
+    "excluded": false,
+    "start": 31,
+    "end": 45
+   },
+   {
+    "id": "i4",
+    "label": "Blog",
+    "status": "confirmed",
+    "excluded": true,
+    "start": 56,
+    "end": 73
+   },
+   {
+    "id": "i1",
+    "label": "Budget",
+    "status": "confirmed",
+    "excluded": false,
+    "start": 75,
+    "end": 85
+   },
+   {
+    "id": "i6",
+    "label": "Pages",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i7",
+    "label": "Content owner",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i8",
+    "label": "Brand and style",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i9",
+    "label": "Domain and hosting",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i10",
+    "label": "Definition of done",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   }
+  ]
+ },
+ {
+  "text": "Can you make a logo for my cafe? I need it for Instagram by next Friday. We don't have brand colours.",
+  "points": [
+   {
+    "id": "i4",
+    "label": "Logo",
+    "status": "confirmed",
+    "excluded": false,
+    "start": 15,
+    "end": 19
+   },
+   {
+    "id": "i2",
+    "label": "Where it will be used",
+    "status": "confirmed",
+    "excluded": false,
+    "start": 43,
+    "end": 56
+   },
+   {
+    "id": "i1",
+    "label": "Deadline",
+    "status": "unclear",
+    "excluded": false,
+    "start": 57,
+    "end": 71
+   },
+   {
+    "id": "i3",
+    "label": "Colours",
+    "status": "unclear",
+    "excluded": false,
+    "start": 73,
+    "end": 100
+   },
+   {
+    "id": "i5",
+    "label": "Text and images",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i6",
+    "label": "File formats",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i7",
+    "label": "Definition of done",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   },
+   {
+    "id": "i8",
+    "label": "Budget",
+    "status": "missing",
+    "excluded": false,
+    "start": 0,
+    "end": 0
+   }
+  ]
+ }
+]

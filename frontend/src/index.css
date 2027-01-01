@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-head: "Familjen Grotesk Variable", "Atkinson Hyperlegible", sans-serif;
+  --color-paper: #161229;
+  --color-wash: #211b3d;
+  --color-line: #3a3260;
+  --color-ink: #f4f1ff;
+  --color-soft: #b9b0d6;
+  --color-solid: #ffe14a;
+  --color-onsolid: #1a1433;
+  --color-pen: #ffe14a;
+  --color-yes: #6ff0ae;
+  --color-yes-bg: #123a34;
+  --color-ask: #ffbd66;
+  --color-ask-bg: #44301f;
+  --color-gap: #ff9fc0;
+  --color-gap-bg: #4a1f3c;
+  --color-m-yes: #6ff0ae;
+  --color-m-ask: #ffb95c;
+  --color-m-gap: #ff8fb5;
+  --color-dark: #1a1433;
+}
+:root { color-scheme: dark; }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: #ffffff;
+  --color-wash: #f3f0fc;
+  --color-line: #d9d2ee;
+  --color-ink: #1f1840;
+  --color-soft: #5d5480;
+  --color-solid: #2b1f66;
+  --color-onsolid: #ffffff;
+  --color-yes: #0b6b42;
+  --color-yes-bg: #d6f8e5;
+  --color-ask: #8a4a00;
+  --color-ask-bg: #ffecd0;
+  --color-gap: #a81d56;
+  --color-gap-bg: #ffe0ec;
+  --color-pen: #6a4be0;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink text-base leading-normal antialiased; }
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-60; }
+  h1, h2, h3 { font-family: var(--font-head); }
+  h1 { @apply text-4xl font-bold leading-[1.05] sm:text-5xl; text-wrap: balance; letter-spacing: -0.02em; }
+  h2 { @apply text-2xl font-bold; }
+  ::selection { background: var(--color-pen); color: var(--color-dark); }
+  :focus-visible { outline: 3px solid var(--color-pen); outline-offset: 2px; }
+  :root[data-theme="light"] ::selection { color: #fff; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-ink/30 px-4 py-2 font-bold; transition: background-color .15s, transform .1s; }
+  .btn:hover:not(:disabled) { @apply bg-ink/10; }
+  .btn:active:not(:disabled) { transform: translateY(2px); }
+  .btn-main { @apply border-solid bg-solid text-onsolid; border-color: transparent; }
+  .btn-main:hover:not(:disabled) { background: color-mix(in oklab, var(--color-solid) 86%, var(--color-ink)); }
+  .btn-small { @apply min-h-9 px-3 py-1 text-sm; }
+  .field { @apply w-full rounded-lg border border-ink/35 bg-paper px-3 py-2 text-base placeholder:text-soft; }
+  .page { @apply mx-auto w-full max-w-4xl px-4 py-10 sm:px-6; }
+  .link { @apply font-bold underline decoration-2 underline-offset-4; }
+  .panel { @apply rounded-2xl border border-line bg-wash; }
+}
+
+.stroke { color: var(--color-dark); background-color: transparent; border-radius: 3px; padding: .08em .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  background-image: linear-gradient(var(--m), var(--m)); background-repeat: no-repeat; background-size: 100% 100%; }
+.stroke-draw { animation: stroke .45s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes stroke { from { background-size: 0% 100%; color: var(--color-ink); } 60% { color: var(--color-dark); } }
+.m-confirmed { --m: var(--color-m-yes); } .m-unclear { --m: var(--color-m-ask); } .m-missing { --m: var(--color-m-gap); }
+
+.pop { animation: pop .3s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+.rise { animation: rise .3s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.stamp { animation: stamp .35s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-14deg) scale(2.2); } to { transform: rotate(-5deg); } }
+.thread path { stroke-dasharray: 1; animation: thread .4s ease-out; }
+@keyframes thread { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.sheet { @apply rounded-xl border border-line bg-wash; transition: border-color .15s, translate .15s; }
+.sheet:hover, .sheet:focus-within { border-color: var(--color-pen); translate: 0 -3px; }
+.trail li:not(:last-child)::before { content: ""; position: absolute; left: 1.375rem; top: 2.75rem; bottom: 0; width: 2px; translate: -1px 0; background: var(--color-line); }
+.tone-confirmed { background: var(--color-m-yes); } .tone-unclear { background: var(--color-m-ask); } .tone-missing { background: var(--color-m-gap); }
+.unfold { transform-origin: 90% 0; animation: unfold .16s ease-out both; }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
+.grow-up { transform-origin: 50% 100%; animation: grow-up .45s cubic-bezier(.3, .8, .3, 1) both; }
+@keyframes grow-up { from { transform: scaleY(0); } }
+.spinner { width: 1.1em; height: 1.1em; border-radius: 50%; border: 3px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader .ink-0 { transform-box: fill-box; transform-origin: 0 50%; animation: ink0 2.4s linear infinite both; }
+.loader .ink-1 { transform-box: fill-box; transform-origin: 0 50%; animation: ink1 2.4s linear infinite both; }
+.loader .ink-2 { transform-box: fill-box; transform-origin: 0 50%; animation: ink2 2.4s linear infinite both; }
+.loader .ink-3 { transform-box: fill-box; transform-origin: 0 50%; animation: ink3 2.4s linear infinite both; }
+@keyframes ink0 { 0% { transform: scaleX(0); } 18%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes ink1 { 0%, 22% { transform: scaleX(0); } 38%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes ink2 { 0%, 42% { transform: scaleX(0); } 60%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes ink3 { 0%, 64% { transform: scaleX(0); } 76%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.loader { overflow: visible; }
+.loader .pen { animation: pen 2.4s linear infinite both; }
+@keyframes pen { 0% { transform: translate(18px, 24px); } 18% { transform: translate(82px, 24px); } 22% { transform: translate(18px, 40px); } 38% { transform: translate(70px, 40px); }
+  42% { transform: translate(18px, 56px); } 60% { transform: translate(82px, 56px); } 64% { transform: translate(18px, 72px); } 76%, 90% { transform: translate(56px, 72px); } 100% { transform: translate(18px, 24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+  .loader [class*="ink"], .loader .pen { animation: none; }
+}
