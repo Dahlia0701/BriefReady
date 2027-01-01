@@ -1,0 +1,19 @@
+FROM node:22-slim AS website
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/ backend/
+COPY evaluation/ evaluation/
+COPY --from=website /app/dist frontend/dist
+RUN useradd --no-create-home app
+USER app
+ENV PORT=8000
+CMD ["sh", "-c", "exec uvicorn backend.main:app --host 0.0.0.0 --port $PORT"]
