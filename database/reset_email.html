@@ -1,0 +1,5 @@
+<h2>BriefReady account help</h2>
+{{ if .Data.username }}<p>Your username is <strong>{{ .Data.username }}</strong>.</p>{{ end }}
+<p>To choose a new password, open this link:</p>
+<p><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery">Choose a new password</a></p>
+<p>If you did not ask for this, you can ignore this email. Your password stays the same.</p>

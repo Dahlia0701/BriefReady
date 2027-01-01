@@ -5,6 +5,13 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
+alter table public.profiles add column if not exists username text unique check (username ~ '^[a-z0-9_]{3,20}$');
+
+create table if not exists public.login_tries (
+  username text not null,
+  tried_at timestamptz not null default now()
+);
+
 create table if not exists public.briefs (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
@@ -72,14 +79,46 @@ create index if not exists logs_by_user on public.activity_logs (user_id, create
 create or replace function public.new_profile() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.profiles (id, name)
-  values (new.id, left(coalesce(new.raw_user_meta_data ->> 'name', ''), 60))
+  insert into public.profiles (id, name, username)
+  values (new.id, left(coalesce(new.raw_user_meta_data ->> 'name', ''), 60), lower(new.raw_user_meta_data ->> 'username'))
   on conflict (id) do nothing;
   return new;
 end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.new_profile();
+
+update public.profiles p set username = split_part(u.email, '@', 1)
+from auth.users u
+where u.id = p.id and p.username is null and u.email like '%@users.briefready.invalid';
+
+create extension if not exists pgcrypto with schema extensions;
+
+create or replace function public.username_free(p_username text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select not exists (select 1 from public.profiles where username = lower(trim(p_username)))
+$$;
+
+create or replace function public.sign_in_email(p_username text, p_password text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_name text := left(lower(trim(p_username)), 20);
+  v_email text;
+begin
+  delete from public.login_tries where tried_at < now() - interval '15 minutes';
+  if (select count(*) from public.login_tries where username = v_name) >= 10 then
+    return jsonb_build_object('wait', true);
+  end if;
+  select u.email into v_email
+  from public.profiles p join auth.users u on u.id = p.id
+  where p.username = v_name
+    and case when u.encrypted_password like '$2%' then u.encrypted_password = extensions.crypt(p_password, u.encrypted_password) else false end;
+  if v_email is null then
+    insert into public.login_tries (username) values (v_name);
+    return '{}'::jsonb;
+  end if;
+  return jsonb_build_object('email', v_email);
+end $$;
 
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
@@ -92,8 +131,9 @@ alter table public.sources enable row level security;
 alter table public.items enable row level security;
 alter table public.questions enable row level security;
 alter table public.activity_logs enable row level security;
+alter table public.login_tries enable row level security;
 
-revoke all on public.profiles, public.briefs, public.sources, public.items, public.questions, public.activity_logs from anon, authenticated;
+revoke all on public.profiles, public.briefs, public.sources, public.items, public.questions, public.activity_logs, public.login_tries from anon, authenticated;
 grant select on public.profiles to authenticated;
 grant select, insert, update, delete on public.briefs, public.sources, public.items, public.questions to authenticated;
 grant select on public.activity_logs to authenticated;
@@ -172,4 +212,5 @@ $$;
 revoke execute on function public.new_profile() from public, anon, authenticated;
 revoke execute on function public.is_admin(), public.save_brief(uuid, jsonb), public.open_brief(uuid) from public, anon;
 grant execute on function public.is_admin(), public.save_brief(uuid, jsonb), public.open_brief(uuid) to authenticated;
-
+revoke execute on function public.username_free(text), public.sign_in_email(text, text) from public;
+grant execute on function public.username_free(text), public.sign_in_email(text, text) to anon, authenticated;

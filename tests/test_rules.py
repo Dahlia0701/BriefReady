@@ -219,3 +219,8 @@ def test_named_colours_do_not_also_leave_colours_unclear(read):
 
 def test_a_college_fest_is_an_event(read):
     assert read("Plan a college fest for around 300 people on 14 February 2027.").project_type == "event"
+
+
+def test_mobile_application_is_an_app(read):
+    a = read("I need a basic mobile application.")
+    assert a.project_type == "app" and "Features" in [i.label for i in a.items if i.status == "missing"]

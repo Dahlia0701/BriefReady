@@ -4,7 +4,7 @@ R = lambda p: re.compile(p, re.I)
 
 CONCEPTS = {
     "website": ("Website", "deliverable", "", R(r"\b(?:web ?site|web ?page|site|landing page|web ?app)\b")),
-    "mobile_app": ("Mobile app", "deliverable", "", R(r"\b(?:mobile app|android app|ios app|iphone app|phone app|app)\b")),
+    "mobile_app": ("Mobile app", "deliverable", "", R(r"\b(?:(?:mobile|android|ios|iphone|phone) app(?:lication)?|app)\b")),
     "logo": ("Logo", "deliverable", "", R(r"\blogos?\b")),
     "video": ("Video", "deliverable", "", R(r"\b(?:promo |intro |product )?(?:video|reel|animation)s?\b")),
     "poster": ("Poster or flyer", "deliverable", "", R(r"\b(?:posters?|flyers?|banners?|brochures?)\b")),
@@ -77,7 +77,7 @@ REFUSE = R(r"^\W*(?:no|nope|nah|nahi(?:n)?|not needed|not required|don'?t|leave 
 MOTION = R(r"\b(?:animat\w*|motion|mov(?:e|es|ing)|transitions?|hover|scroll(?:ing)? effect|slid(?:e|es|ing)|fad(?:e|es|ing)|parallax|bounc\w*|spin\w*|gif)\b")
 
 PROJECT_WORDS = {
-    "app": R(r"\b(?:mobile|android|ios|iphone) app\b|\bapp\b"),
+    "app": R(r"\b(?:mobile|android|ios|iphone|phone) application\b|\bapp\b"),
     "design": R(r"\b(?:logo|branding|brand identity|poster|flyer|brochure|banner|business card|packaging)\b"),
     "video": R(r"\b(?:video|reel|animation|edit(?:ing)?)\b"),
     "event": R(r"\b(?:event|wedding|party|conference|workshop|fest|festival|seminar|exhibition|hackathon)\b"),
